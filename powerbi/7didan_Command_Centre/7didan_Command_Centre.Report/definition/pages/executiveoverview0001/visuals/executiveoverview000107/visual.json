@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "executiveoverview000107",
   "position": {
-    "x": 216,
-    "y": 18,
+    "x": 215.52406008656538,
+    "y": 18.539704093467989,
     "z": 6,
-    "width": 760,
-    "height": 45,
+    "height": 74.158816373871957,
+    "width": 760.12786783218758,
     "tabOrder": 6
   },
   "visual": {
@@ -21,14 +21,13 @@
                   {
                     "value": "Executive overview",
                     "textStyle": {
-                      "fontSize": "22pt",
-                      "color": "#1E1712",
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI Semibold",
-                      "fontWeight": "bold"
+                      "fontSize": "22pt",
+                      "color": "#1e1712"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

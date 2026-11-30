@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.57394552404412,
+            "y": 220.21207991763731
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "708594a6-de65-4d37-b761-7c38e50648a3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20347271412379,
+            "y": 466.42415983527462
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "4adc8cca-64f5-4cb6-8fe1-0d6de9cd481c",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.5739455240441,
+            "y": 306.21207991763731
+          },
+          "nodeIndex": "Funnel Stages",
+          "nodeLineageTag": "99df3b27-298e-427f-a897-d7f5d6383af0",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 368.77853722612156
+          },
+          "nodeIndex": "v_conversations",
+          "nodeLineageTag": "124affc9-e454-4f5a-895e-fa28aee24b65",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 583.6984817912064,
+            "y": -50
+          },
+          "nodeIndex": "v_opportunities",
+          "nodeLineageTag": "8b9c87ef-abf2-45db-bd3a-c402841e9a22",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.57394552404389,
+            "y": 330.24804028296535
+          },
+          "nodeIndex": "v_transactions",
+          "nodeLineageTag": "fc8ac40a-b159-4149-bc6a-c430842ea1fc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

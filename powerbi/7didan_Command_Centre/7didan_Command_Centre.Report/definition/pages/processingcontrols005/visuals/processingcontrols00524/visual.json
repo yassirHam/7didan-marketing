@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "processingcontrols00524",
   "position": {
     "x": 871,
     "y": 500,
     "z": 24,
-    "width": 385,
     "height": 276,
+    "width": 385,
     "tabOrder": 24
   },
   "visual": {
@@ -217,5 +217,79 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "f2ddd5efe3f9310205da",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "v_transactions"
+              }
+            },
+            "Property": "received_at"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8eba239da745d74d620b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "v_transactions"
+              }
+            },
+            "Property": "outcome"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "25618c7595a0f6cc89f0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "v_transactions"
+              }
+            },
+            "Property": "service_category"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0bc56c5522db6625916c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "v_transactions"
+              }
+            },
+            "Property": "http_status"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d4325a2d43b503234f36",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "v_transactions"
+              }
+            },
+            "Property": "error"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "crmintegration00000421",
   "position": {
     "x": 847,
     "y": 223,
     "z": 21,
-    "width": 409,
     "height": 260,
+    "width": 409,
     "tabOrder": 21
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "v_transactions.Outcome Group",
-              "nativeQueryRef": "Outcome group"
+              "nativeQueryRef": "Outcome group",
+              "active": true
             }
           ]
         },
@@ -161,5 +162,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6f75c96df06e7a875807",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "v_transactions"
+              }
+            },
+            "Property": "Outcome Group"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "fd6f1f16231a8d9fce22",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Total Transactions"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

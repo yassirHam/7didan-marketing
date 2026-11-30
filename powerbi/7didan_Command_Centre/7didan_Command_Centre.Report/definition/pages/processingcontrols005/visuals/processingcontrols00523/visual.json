@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "processingcontrols00523",
   "position": {
     "x": 571,
     "y": 500,
     "z": 23,
-    "width": 285,
     "height": 276,
+    "width": 285,
     "tabOrder": 23
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "v_transactions.verified",
-              "nativeQueryRef": "Verified"
+              "nativeQueryRef": "Verified",
+              "active": true
             }
           ]
         },

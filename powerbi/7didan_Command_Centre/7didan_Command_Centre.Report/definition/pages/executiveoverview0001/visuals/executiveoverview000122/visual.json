@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "executiveoverview000122",
   "position": {
     "x": 216,
     "y": 500,
     "z": 22,
-    "width": 340,
     "height": 276,
+    "width": 340,
     "tabOrder": 22
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "v_opportunities.service_interest",
-              "nativeQueryRef": "Service"
+              "nativeQueryRef": "Service",
+              "active": true
             }
           ]
         },

@@ -1,165 +1,218 @@
 {
-  "name": "7didan_Command_Centre",
-  "compatibilityLevel": 1550,
+  "compatibilityLevel": 1606,
   "model": {
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"v_conversations\",\"v_transactions\",\"v_opportunities\",\"DidanPgServer\",\"DidanPgDatabase\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
     "culture": "en-US",
-    "defaultPowerBIDataSourceVersion": "powerBI_V3",
-    "sourceQueryCulture": "en-US",
     "dataAccessOptions": {
       "legacyRedirects": true,
       "returnErrorValuesAsNull": true
     },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
     "expressions": [
       {
         "name": "DidanPgServer",
-        "kind": "m",
-        "expression": "\"localhost:5433\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
         "annotations": [
           {
             "name": "PBI_ResultType",
             "value": "Text"
           }
-        ]
+        ],
+        "expression": "\"localhost:5433\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "af00e471-b76a-4afd-a44f-e0eac738024d"
       },
       {
         "name": "DidanPgDatabase",
-        "kind": "m",
-        "expression": "\"7didan\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
         "annotations": [
           {
             "name": "PBI_ResultType",
             "value": "Text"
           }
-        ]
+        ],
+        "expression": "\"7didan\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "kind": "m",
+        "lineageTag": "656c34e7-47ae-44ce-9a3f-9a093a3237f6"
       }
     ],
+    "relationships": [
+      {
+        "name": "transactions_date",
+        "fromColumn": "received_date",
+        "fromTable": "v_transactions",
+        "toColumn": "Date",
+        "toTable": "Date"
+      },
+      {
+        "name": "opportunities_date",
+        "fromColumn": "Created Date",
+        "fromTable": "v_opportunities",
+        "toColumn": "Date",
+        "toTable": "Date"
+      },
+      {
+        "name": "conversations_date",
+        "fromColumn": "Started Date",
+        "fromTable": "v_conversations",
+        "toColumn": "Date",
+        "toTable": "Date"
+      }
+    ],
+    "sourceQueryCulture": "en-US",
     "tables": [
       {
         "name": "v_conversations",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
         "columns": [
           {
             "name": "conversation_id",
-            "dataType": "string",
-            "sourceColumn": "conversation_id",
-            "summarizeBy": "none",
-            "isHidden": true,
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "11d91b6c-2cf6-40c4-98ff-c3c12980df46",
+            "sourceColumn": "conversation_id",
+            "summarizeBy": "none"
           },
           {
             "name": "started_at",
-            "dataType": "dateTime",
-            "sourceColumn": "started_at",
-            "summarizeBy": "none",
-            "formatString": "General Date",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "lineageTag": "4b94a2ee-039c-4491-b297-3d16d50f4825",
+            "sourceColumn": "started_at",
+            "summarizeBy": "none"
           },
           {
             "name": "entered_qualification",
-            "dataType": "boolean",
-            "sourceColumn": "entered_qualification",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "74d880e8-1344-42bc-9197-159a59c3f559",
+            "sourceColumn": "entered_qualification",
+            "summarizeBy": "none"
           },
           {
             "name": "completed_qualification",
-            "dataType": "boolean",
-            "sourceColumn": "completed_qualification",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "edb1a88d-3962-4a57-b528-ea3f10e79a47",
+            "sourceColumn": "completed_qualification",
+            "summarizeBy": "none"
           },
           {
             "name": "abandoned",
-            "dataType": "boolean",
-            "sourceColumn": "abandoned",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "fab765c9-7f64-4987-ad63-ad073ede4717",
+            "sourceColumn": "abandoned",
+            "summarizeBy": "none"
           },
           {
             "name": "had_abstention",
-            "dataType": "boolean",
-            "sourceColumn": "had_abstention",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "a63fea69-c84c-471b-abcd-d39dc9159b35",
+            "sourceColumn": "had_abstention",
+            "summarizeBy": "none"
           },
           {
             "name": "is_synthetic",
-            "dataType": "boolean",
-            "sourceColumn": "is_synthetic",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "b4be94b4-397a-414b-a865-06d54a6969da",
+            "sourceColumn": "is_synthetic",
+            "summarizeBy": "none"
           },
           {
-            "type": "calculated",
             "name": "Started Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
             "dataType": "dateTime",
             "expression": "DATE ( YEAR ( v_conversations[started_at] ), MONTH ( v_conversations[started_at] ), DAY ( v_conversations[started_at] ) )",
-            "isDataTypeInferred": true,
-            "summarizeBy": "none",
-            "isHidden": true,
             "formatString": "Long Date",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "lineageTag": "d8d1bdfb-d1c9-4965-930e-5784d08e6e4c",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Journey Status",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
-          },
-          {
-            "type": "calculated",
-            "name": "Journey Status",
+            ],
             "dataType": "string",
             "expression": "SWITCH ( TRUE (), v_conversations[completed_qualification], \"Completed\", v_conversations[abandoned], \"Abandoned\", v_conversations[entered_qualification], \"In qualification\", \"Information only\" )",
             "isDataTypeInferred": true,
+            "lineageTag": "8f6a7380-7313-405f-8b33-60549409d64f",
             "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
+            "type": "calculated"
           }
         ],
+        "lineageTag": "3415b47f-7044-47e0-a289-e96b5d091772",
         "partitions": [
           {
             "name": "v_conversations",
             "mode": "import",
             "source": {
-              "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(DidanPgServer, DidanPgDatabase),",
@@ -167,254 +220,273 @@
                 "    #\"Changed Type\" = Table.TransformColumnTypes(View, {{\"conversation_id\", type text}, {\"started_at\", type datetime}, {\"entered_qualification\", type logical}, {\"completed_qualification\", type logical}, {\"abandoned\", type logical}, {\"had_abstention\", type logical}, {\"is_synthetic\", type logical}})",
                 "in",
                 "    #\"Changed Type\""
-              ]
+              ],
+              "type": "m"
             }
-          }
-        ],
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Table"
           }
         ]
       },
       {
         "name": "v_transactions",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
         "columns": [
           {
             "name": "id",
-            "dataType": "int64",
-            "sourceColumn": "id",
-            "summarizeBy": "none",
-            "isHidden": true,
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "34e990e8-2e39-4c25-bb6c-a4357aaa08bb",
+            "sourceColumn": "id",
+            "summarizeBy": "none"
           },
           {
             "name": "received_at",
-            "dataType": "dateTime",
-            "sourceColumn": "received_at",
-            "summarizeBy": "none",
-            "formatString": "General Date",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "lineageTag": "31bc1212-cc8e-4160-98fc-abe99a4ed07e",
+            "sourceColumn": "received_at",
+            "summarizeBy": "none"
           },
           {
             "name": "submission_id",
-            "dataType": "string",
-            "sourceColumn": "submission_id",
-            "summarizeBy": "none",
-            "isHidden": true,
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "c9a803dd-adc0-4d12-b27b-ca31aefdec28",
+            "sourceColumn": "submission_id",
+            "summarizeBy": "none"
           },
           {
             "name": "outcome",
-            "dataType": "string",
-            "sourceColumn": "outcome",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "8f67f613-9d6d-49c0-8105-009c4e5013eb",
+            "sourceColumn": "outcome",
+            "summarizeBy": "none"
           },
           {
             "name": "http_status",
-            "dataType": "int64",
-            "sourceColumn": "http_status",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "lineageTag": "8e42d18b-e8e7-4071-a36d-14348440eeeb",
+            "sourceColumn": "http_status",
+            "summarizeBy": "none"
           },
           {
             "name": "crm_id",
-            "dataType": "int64",
-            "sourceColumn": "crm_id",
-            "summarizeBy": "none",
-            "isHidden": true,
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "deb9ebbe-56c8-4773-8eda-ccc3c8c39ff4",
+            "sourceColumn": "crm_id",
+            "summarizeBy": "none"
           },
           {
             "name": "verified",
-            "dataType": "boolean",
-            "sourceColumn": "verified",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "ad551b92-0bc7-4c7f-8606-3cc6214c9e11",
+            "sourceColumn": "verified",
+            "summarizeBy": "none"
           },
           {
             "name": "service_category",
-            "dataType": "string",
-            "sourceColumn": "service_category",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "0d79fae6-577b-486f-8b93-180d5a7fa037",
+            "sourceColumn": "service_category",
+            "summarizeBy": "none"
           },
           {
             "name": "qualification_status",
-            "dataType": "string",
-            "sourceColumn": "qualification_status",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "f634556c-d7f0-42fe-ae86-3ef11aea6640",
+            "sourceColumn": "qualification_status",
+            "summarizeBy": "none"
           },
           {
             "name": "lead_score",
-            "dataType": "int64",
-            "sourceColumn": "lead_score",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "lineageTag": "0568c74b-8854-4811-8422-b13f76293b8b",
+            "sourceColumn": "lead_score",
+            "summarizeBy": "none"
           },
           {
             "name": "duration_ms",
-            "dataType": "int64",
-            "sourceColumn": "duration_ms",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "lineageTag": "aef67a91-b915-485c-a67d-b736158c5640",
+            "sourceColumn": "duration_ms",
+            "summarizeBy": "none"
           },
           {
             "name": "error",
-            "dataType": "string",
-            "sourceColumn": "error",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "39a73bca-4868-4d0e-ab9c-727144284bf0",
+            "sourceColumn": "error",
+            "summarizeBy": "none"
           },
           {
             "name": "is_synthetic",
-            "dataType": "boolean",
-            "sourceColumn": "is_synthetic",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "b1961ab9-24e9-4d14-9701-33ef962a1353",
+            "sourceColumn": "is_synthetic",
+            "summarizeBy": "none"
           },
           {
             "name": "received_date",
-            "dataType": "dateTime",
-            "sourceColumn": "received_date",
-            "summarizeBy": "none",
-            "isHidden": true,
-            "formatString": "Long Date",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "isHidden": true,
+            "lineageTag": "96579e77-87d7-43ba-a4fe-23e93dbf6342",
+            "sourceColumn": "received_date",
+            "summarizeBy": "none"
           },
           {
             "name": "is_valid_submission",
-            "dataType": "boolean",
-            "sourceColumn": "is_valid_submission",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "b386f9ff-57d4-4172-ae39-2ed4e2d91e40",
+            "sourceColumn": "is_valid_submission",
+            "summarizeBy": "none"
           },
           {
             "name": "is_verified_creation",
-            "dataType": "boolean",
-            "sourceColumn": "is_verified_creation",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "81d6ecdb-5a5a-4ef7-8c9b-07d72d014e14",
+            "sourceColumn": "is_verified_creation",
+            "summarizeBy": "none"
           },
           {
-            "type": "calculated",
             "name": "Duration (s)",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
             "dataType": "double",
             "expression": "DIVIDE ( v_transactions[duration_ms], 1000 )",
-            "isDataTypeInferred": true,
-            "summarizeBy": "none",
             "formatString": "0.00",
+            "isDataTypeInferred": true,
+            "lineageTag": "3fa54ab9-053d-4f66-8eb4-ca1d48efcf1b",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Outcome Group",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
-          },
-          {
-            "type": "calculated",
-            "name": "Outcome Group",
+            ],
             "dataType": "string",
             "expression": "SWITCH ( TRUE (), v_transactions[outcome] = \"created\", \"Success\", v_transactions[outcome] = \"duplicate\", \"Protected duplicate\", v_transactions[outcome] IN { \"invalid\", \"consent_declined\", \"unauthorized\" }, \"Rejected\", \"CRM failure\" )",
             "isDataTypeInferred": true,
+            "lineageTag": "d0a70390-22ed-44a5-9cf7-1af9f19c1e20",
             "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
+            "type": "calculated"
           }
         ],
+        "lineageTag": "c80b4073-9d53-4498-99ec-440266b61aca",
         "partitions": [
           {
             "name": "v_transactions",
             "mode": "import",
             "source": {
-              "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(DidanPgServer, DidanPgDatabase),",
@@ -422,216 +494,232 @@
                 "    #\"Changed Type\" = Table.TransformColumnTypes(View, {{\"id\", Int64.Type}, {\"received_at\", type datetime}, {\"submission_id\", type text}, {\"outcome\", type text}, {\"http_status\", Int64.Type}, {\"crm_id\", Int64.Type}, {\"verified\", type logical}, {\"service_category\", type text}, {\"qualification_status\", type text}, {\"lead_score\", Int64.Type}, {\"duration_ms\", Int64.Type}, {\"error\", type text}, {\"is_synthetic\", type logical}, {\"received_date\", type datetime}, {\"is_valid_submission\", type logical}, {\"is_verified_creation\", type logical}})",
                 "in",
                 "    #\"Changed Type\""
-              ]
+              ],
+              "type": "m"
             }
-          }
-        ],
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Table"
           }
         ]
       },
       {
         "name": "v_opportunities",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
         "columns": [
           {
             "name": "crm_id",
-            "dataType": "int64",
-            "sourceColumn": "crm_id",
-            "summarizeBy": "none",
-            "isHidden": true,
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "6a5de1c2-9eec-44bd-bfb0-20865d683d02",
+            "sourceColumn": "crm_id",
+            "summarizeBy": "none"
           },
           {
             "name": "created_at",
-            "dataType": "dateTime",
-            "sourceColumn": "created_at",
-            "summarizeBy": "none",
-            "formatString": "General Date",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "lineageTag": "998c310f-ef10-41b9-9a75-dbf3316a03fb",
+            "sourceColumn": "created_at",
+            "summarizeBy": "none"
           },
           {
             "name": "submission_id",
-            "dataType": "string",
-            "sourceColumn": "submission_id",
-            "summarizeBy": "none",
-            "isHidden": true,
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "b687885c-d74f-4f28-9c56-0f95dc610d8a",
+            "sourceColumn": "submission_id",
+            "summarizeBy": "none"
           },
           {
             "name": "opportunity",
-            "dataType": "string",
-            "sourceColumn": "opportunity",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "eeb87d0d-5d2d-400c-a3c0-c82dee3e2b35",
+            "sourceColumn": "opportunity",
+            "summarizeBy": "none"
           },
           {
             "name": "stage",
-            "dataType": "string",
-            "sourceColumn": "stage",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "f1a5f820-5e1e-4fb6-b401-539424031a37",
+            "sourceColumn": "stage",
+            "summarizeBy": "none"
           },
           {
             "name": "source",
-            "dataType": "string",
-            "sourceColumn": "source",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "44dd0860-7699-4889-8f0e-7709193fe470",
+            "sourceColumn": "source",
+            "summarizeBy": "none"
           },
           {
             "name": "service_interest",
-            "dataType": "string",
-            "sourceColumn": "service_interest",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "51703702-9a66-43e6-bdf4-d3150243e8c5",
+            "sourceColumn": "service_interest",
+            "summarizeBy": "none"
           },
           {
             "name": "qualification_status",
-            "dataType": "string",
-            "sourceColumn": "qualification_status",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "lineageTag": "494ea9f8-fe35-41b0-97a3-3711ec37d8f3",
+            "sourceColumn": "qualification_status",
+            "summarizeBy": "none"
           },
           {
             "name": "lead_score",
-            "dataType": "int64",
-            "sourceColumn": "lead_score",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "lineageTag": "df90ea6d-896d-4cb4-bbdd-bd1483845415",
+            "sourceColumn": "lead_score",
+            "summarizeBy": "none"
           },
           {
             "name": "fields_populated",
-            "dataType": "int64",
-            "sourceColumn": "fields_populated",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "lineageTag": "0b85db28-041f-45ae-bc17-f40717f37162",
+            "sourceColumn": "fields_populated",
+            "summarizeBy": "none"
           },
           {
             "name": "fields_expected",
-            "dataType": "int64",
-            "sourceColumn": "fields_expected",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "lineageTag": "64002202-0487-4120-bc66-81d0dc894f10",
+            "sourceColumn": "fields_expected",
+            "summarizeBy": "none"
           },
           {
             "name": "is_active",
-            "dataType": "boolean",
-            "sourceColumn": "is_active",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "86c91266-af8a-485f-9e36-db1686a6c9f1",
+            "sourceColumn": "is_active",
+            "summarizeBy": "none"
           },
           {
             "name": "is_synthetic",
-            "dataType": "boolean",
-            "sourceColumn": "is_synthetic",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "boolean",
+            "lineageTag": "6b5a7e74-12ae-4434-811c-4d1099d1a92c",
+            "sourceColumn": "is_synthetic",
+            "summarizeBy": "none"
           },
           {
-            "type": "calculated",
             "name": "Created Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
             "dataType": "dateTime",
             "expression": "DATE ( YEAR ( v_opportunities[created_at] ), MONTH ( v_opportunities[created_at] ), DAY ( v_opportunities[created_at] ) )",
-            "isDataTypeInferred": true,
-            "summarizeBy": "none",
-            "isHidden": true,
             "formatString": "Long Date",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "lineageTag": "8df82a10-b0e5-4324-a419-d241698a4241",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Score Band",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
-          },
-          {
-            "type": "calculated",
-            "name": "Score Band",
+            ],
             "dataType": "string",
             "expression": "SWITCH ( TRUE (), v_opportunities[lead_score] >= 75, \"High (75-100)\", v_opportunities[lead_score] >= 50, \"Medium (50-74)\", \"Low (0-49)\" )",
             "isDataTypeInferred": true,
+            "lineageTag": "a9d5a911-37d9-4b20-a5c9-42a879721bd1",
             "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
+            "type": "calculated"
           }
         ],
+        "lineageTag": "2ae65dfc-5a1c-45d0-bebf-4dd061679c81",
         "partitions": [
           {
             "name": "v_opportunities",
             "mode": "import",
             "source": {
-              "type": "m",
               "expression": [
                 "let",
                 "    Source = PostgreSQL.Database(DidanPgServer, DidanPgDatabase),",
@@ -639,14 +727,9 @@
                 "    #\"Changed Type\" = Table.TransformColumnTypes(View, {{\"crm_id\", Int64.Type}, {\"created_at\", type datetime}, {\"submission_id\", type text}, {\"opportunity\", type text}, {\"stage\", type text}, {\"source\", type text}, {\"service_interest\", type text}, {\"qualification_status\", type text}, {\"lead_score\", Int64.Type}, {\"fields_populated\", Int64.Type}, {\"fields_expected\", Int64.Type}, {\"is_active\", type logical}, {\"is_synthetic\", type logical}})",
                 "in",
                 "    #\"Changed Type\""
-              ]
+              ],
+              "type": "m"
             }
-          }
-        ],
-        "annotations": [
-          {
-            "name": "PBI_ResultType",
-            "value": "Table"
           }
         ]
       },
@@ -654,157 +737,167 @@
         "name": "Date",
         "columns": [
           {
-            "type": "calculatedTableColumn",
             "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
             "dataType": "dateTime",
-            "isNameInferred": true,
+            "formatString": "Long Date",
             "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "f22261d2-1d8b-4901-aedc-0a34103943f1",
             "sourceColumn": "[Date]",
             "summarizeBy": "none",
-            "formatString": "Long Date",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
-          },
-          {
-            "type": "calculatedTableColumn",
-            "name": "Year",
+            ],
             "dataType": "int64",
-            "isNameInferred": true,
+            "formatString": "0",
             "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "5a2f96ac-e373-469b-a5d0-ad393a28bc5f",
             "sourceColumn": "[Year]",
             "summarizeBy": "none",
-            "formatString": "0",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Month Number",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
-          },
-          {
-            "type": "calculatedTableColumn",
-            "name": "Month Number",
+            ],
             "dataType": "int64",
-            "isNameInferred": true,
+            "formatString": "0",
             "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "6fb71a0b-1b59-4e3c-aba1-68138f7461be",
             "sourceColumn": "[Month Number]",
             "summarizeBy": "none",
-            "isHidden": true,
-            "formatString": "0",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Month",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
-          },
-          {
-            "type": "calculatedTableColumn",
-            "name": "Month",
+            ],
             "dataType": "string",
-            "isNameInferred": true,
             "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "4d261abb-40ad-4bd4-8e05-03afa62c5226",
+            "sortByColumn": "Month Number",
             "sourceColumn": "[Month]",
             "summarizeBy": "none",
-            "sortByColumn": "Month Number",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year Month",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
-          },
-          {
-            "type": "calculatedTableColumn",
-            "name": "Year Month",
+            ],
             "dataType": "string",
-            "isNameInferred": true,
             "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "53009887-cb4d-4674-84d3-c29a2c918f75",
             "sourceColumn": "[Year Month]",
             "summarizeBy": "none",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
+            "type": "calculatedTableColumn"
           },
           {
-            "type": "calculatedTableColumn",
             "name": "Quarter",
-            "dataType": "string",
-            "isNameInferred": true,
-            "isDataTypeInferred": true,
-            "sourceColumn": "[Quarter]",
-            "summarizeBy": "none",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "5f44315e-5973-4803-a903-c9062ff7b611",
+            "sourceColumn": "[Quarter]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
           }
         ],
+        "dataCategory": "Time",
+        "lineageTag": "95dc362e-93b3-433e-a848-ecec33084585",
         "partitions": [
           {
             "name": "Date",
             "mode": "import",
             "source": {
-              "type": "calculated",
-              "expression": "ADDCOLUMNS ( CALENDAR ( DATE ( YEAR ( TODAY () ) - 2, 1, 1 ), DATE ( YEAR ( TODAY () ) + 2, 12, 31 ) ), \"Year\", YEAR ( [Date] ), \"Month Number\", MONTH ( [Date] ), \"Month\", FORMAT ( [Date], \"MMM\" ), \"Year Month\", FORMAT ( [Date], \"yyyy-MM\" ), \"Quarter\", \"Q\" & FORMAT ( [Date], \"Q\" ) )"
+              "expression": "ADDCOLUMNS ( CALENDAR ( DATE ( YEAR ( TODAY () ) - 2, 1, 1 ), DATE ( YEAR ( TODAY () ) + 2, 12, 31 ) ), \"Year\", YEAR ( [Date] ), \"Month Number\", MONTH ( [Date] ), \"Month\", FORMAT ( [Date], \"MMM\" ), \"Year Month\", FORMAT ( [Date], \"yyyy-MM\" ), \"Quarter\", \"Q\" & FORMAT ( [Date], \"Q\" ) )",
+              "type": "calculated"
             }
           }
-        ],
-        "dataCategory": "Time"
+        ]
       },
       {
         "name": "Funnel Stages",
         "columns": [
           {
-            "type": "calculatedTableColumn",
             "name": "Step",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
             "dataType": "string",
-            "isNameInferred": true,
             "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "b721c779-3ca0-49fb-9745-2d41ede6d514",
+            "sortByColumn": "Sort Order",
             "sourceColumn": "[Step]",
             "summarizeBy": "none",
-            "sortByColumn": "Sort Order",
-            "annotations": [
-              {
-                "name": "SummarizationSetBy",
-                "value": "Automatic"
-              }
-            ]
+            "type": "calculatedTableColumn"
           },
           {
-            "type": "calculatedTableColumn",
             "name": "Sort Order",
-            "dataType": "int64",
-            "isNameInferred": true,
-            "isDataTypeInferred": true,
-            "sourceColumn": "[Sort Order]",
-            "summarizeBy": "none",
-            "isHidden": true,
-            "formatString": "0",
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "c0beee76-b98a-4cda-9c46-76670445ab77",
+            "sourceColumn": "[Sort Order]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
           }
         ],
+        "lineageTag": "a7117f46-7eea-426a-a911-5c9aa9576e48",
         "partitions": [
           {
             "name": "Funnel Stages",
             "mode": "import",
             "source": {
-              "type": "calculated",
-              "expression": "DATATABLE ( \"Step\", STRING, \"Sort Order\", INTEGER, { { \"Conversations\", 1 }, { \"Entered qualification\", 2 }, { \"Completed qualification\", 3 }, { \"Opportunities created\", 4 }, { \"Qualified leads\", 5 } } )"
+              "expression": "DATATABLE ( \"Step\", STRING, \"Sort Order\", INTEGER, { { \"Conversations\", 1 }, { \"Entered qualification\", 2 }, { \"Completed qualification\", 3 }, { \"Opportunities created\", 4 }, { \"Qualified leads\", 5 } } )",
+              "type": "calculated"
             }
           }
         ]
@@ -813,20 +906,492 @@
         "name": "_Measures",
         "columns": [
           {
-            "type": "calculatedTableColumn",
             "name": "Placeholder",
-            "dataType": "string",
-            "isNameInferred": true,
-            "isDataTypeInferred": true,
-            "sourceColumn": "[Placeholder]",
-            "summarizeBy": "none",
-            "isHidden": true,
             "annotations": [
               {
                 "name": "SummarizationSetBy",
                 "value": "Automatic"
               }
-            ]
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "de8f02b9-4831-4012-b893-af4ca13ff1b4",
+            "sourceColumn": "[Placeholder]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "c5a4f3b7-eb0f-4738-ad8b-814e04bdff52",
+        "measures": [
+          {
+            "name": "Conversations",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "COUNTROWS ( v_conversations )",
+            "formatString": "#,0",
+            "lineageTag": "9bcc9166-a282-48c4-aa5f-a3a7c1c63010"
+          },
+          {
+            "name": "Entered Qualification",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "CALCULATE ( [Conversations], v_conversations[entered_qualification] = TRUE () )",
+            "formatString": "#,0",
+            "lineageTag": "4559830d-0451-4a84-9721-62ea646d2a7e"
+          },
+          {
+            "name": "Completed Qualifications",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "CALCULATE ( [Conversations], v_conversations[completed_qualification] = TRUE () )",
+            "formatString": "#,0",
+            "lineageTag": "37cc4c64-41e9-4873-91ba-a9dd3fd0738e"
+          },
+          {
+            "name": "Abandoned Conversations",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "CALCULATE ( [Conversations], v_conversations[abandoned] = TRUE () )",
+            "formatString": "#,0",
+            "lineageTag": "a9ca3a59-3a27-4e27-925d-3bac8f0774a0"
+          },
+          {
+            "name": "Conversations with Abstention",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "CALCULATE ( [Conversations], v_conversations[had_abstention] = TRUE () )",
+            "formatString": "#,0",
+            "lineageTag": "3d69385b-903e-47bb-adb4-c8a487b1b157"
+          },
+          {
+            "name": "Information-only Conversations",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "CALCULATE ( [Conversations], v_conversations[entered_qualification] = FALSE () )",
+            "formatString": "#,0",
+            "lineageTag": "7f0c85ca-52eb-4c3d-918c-5418463f5f8b"
+          },
+          {
+            "name": "Qualification Entry Rate",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "DIVIDE ( [Entered Qualification], [Conversations] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "1d5e11a5-67ea-4694-b1d8-5f9fe8067f1a"
+          },
+          {
+            "name": "Qualification Completion",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "DIVIDE ( [Completed Qualifications], [Entered Qualification] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "f980cb54-bcc6-448d-8b09-cc3d3fa8ca78"
+          },
+          {
+            "name": "Abandonment Rate",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "DIVIDE ( [Abandoned Conversations], [Entered Qualification] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "5e9ec351-9837-4ff3-bba4-a85402c051fd"
+          },
+          {
+            "name": "Abstention Rate",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "DIVIDE ( [Conversations with Abstention], [Conversations] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "2d6c8fa0-ee11-4afb-b618-df08700ed2de"
+          },
+          {
+            "name": "Opportunities Created",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "COUNTROWS ( v_opportunities )",
+            "formatString": "#,0",
+            "lineageTag": "b23ea351-97fb-47fb-9d4a-415e1dfaa667"
+          },
+          {
+            "name": "Leads Meeting Criteria",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "CALCULATE ( [Opportunities Created], v_opportunities[qualification_status] = \"qualified\" )",
+            "formatString": "#,0",
+            "lineageTag": "75546944-492c-4728-83d0-2ff0400a6d8a"
+          },
+          {
+            "name": "Partial Leads",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "CALCULATE ( [Opportunities Created], v_opportunities[qualification_status] = \"partial\" )",
+            "formatString": "#,0",
+            "lineageTag": "c8f6417d-e118-4c3d-a883-1f571e03b3ab"
+          },
+          {
+            "name": "Not Qualified Leads",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "CALCULATE ( [Opportunities Created], v_opportunities[qualification_status] = \"not_qualified\" )",
+            "formatString": "#,0",
+            "lineageTag": "b097390b-ee6d-4348-908b-d9b44940f900"
+          },
+          {
+            "name": "Average Lead Score",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "AVERAGE ( v_opportunities[lead_score] )",
+            "formatString": "0.0",
+            "lineageTag": "f189467b-ecf9-482b-9842-8904430bd29e"
+          },
+          {
+            "name": "Median Lead Score",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "MEDIAN ( v_opportunities[lead_score] )",
+            "formatString": "0.0",
+            "lineageTag": "3f32c001-0c03-48a3-bd86-455d3c21ae9f"
+          },
+          {
+            "name": "High Priority Leads",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "CALCULATE ( [Opportunities Created], v_opportunities[lead_score] >= 75 )",
+            "formatString": "#,0",
+            "lineageTag": "3a1ae599-9312-4561-89e8-ca037eb125e6"
+          },
+          {
+            "name": "Field Completeness",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "DIVIDE ( SUM ( v_opportunities[fields_populated] ), SUM ( v_opportunities[fields_expected] ) )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "4c83a491-3307-42f4-895e-d9bb0f4516ef"
+          },
+          {
+            "name": "Opportunity Conversion",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "DIVIDE ( [Opportunities Created], [Completed Qualifications] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "938c1d7d-6404-4fbb-988a-25f725d321a5"
+          },
+          {
+            "name": "Qualified Lead Rate",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Lead quality",
+            "expression": "DIVIDE ( [Leads Meeting Criteria], [Opportunities Created] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "4814fbfd-8c5c-4682-b257-aaa68e1913e6"
+          },
+          {
+            "name": "Total Transactions",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "COUNTROWS ( v_transactions )",
+            "formatString": "#,0",
+            "lineageTag": "352740c2-8b2a-4d17-bc67-d30e271b132c"
+          },
+          {
+            "name": "Valid Unique Submissions",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( v_transactions[submission_id] ), v_transactions[is_valid_submission] = TRUE () )",
+            "formatString": "#,0",
+            "lineageTag": "a873bb05-9441-4ca8-bc20-5ff9f77683a3"
+          },
+          {
+            "name": "Verified Creations",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( v_transactions[submission_id] ), v_transactions[is_verified_creation] = TRUE () )",
+            "formatString": "#,0",
+            "lineageTag": "3db95060-352b-4ea7-ba52-fec50fdde2aa"
+          },
+          {
+            "name": "CRM Success Rate",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "DIVIDE ( [Verified Creations], [Valid Unique Submissions] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "fb3ebc60-39a0-4682-bb24-a1fd57dba9f9"
+          },
+          {
+            "name": "Duplicates Blocked",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "CALCULATE ( [Total Transactions], v_transactions[outcome] = \"duplicate\" )",
+            "formatString": "#,0",
+            "lineageTag": "d34685f5-02d9-48bd-85f5-066286b8d7b0"
+          },
+          {
+            "name": "Duplicate Attempt Rate",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "DIVIDE ( [Duplicates Blocked], [Total Transactions] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "f44609e2-a5be-4cbe-8bbf-7628f02d7118"
+          },
+          {
+            "name": "Duplicate Record Rate",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "DIVIDE ( [Opportunities Created] - DISTINCTCOUNT ( v_opportunities[submission_id] ), [Opportunities Created] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "2b67ffcd-1897-49ae-ad42-7836e3ae4c78"
+          },
+          {
+            "name": "Rejected Submissions",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "CALCULATE ( [Total Transactions], v_transactions[outcome] IN { \"invalid\", \"consent_declined\" } )",
+            "formatString": "#,0",
+            "lineageTag": "3fb4aff5-2b39-4934-ad48-2c48c6c36b31"
+          },
+          {
+            "name": "Unauthorized Requests",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "CALCULATE ( [Total Transactions], v_transactions[outcome] = \"unauthorized\" )",
+            "formatString": "#,0",
+            "lineageTag": "e7103c2b-9778-488e-90e2-db21f370ff63"
+          },
+          {
+            "name": "CRM Failures",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "CALCULATE ( [Total Transactions], v_transactions[outcome] IN { \"crm_auth_failed\", \"crm_unavailable\", \"crm_error\", \"verification_failed\", \"crm_not_configured\" } )",
+            "formatString": "#,0",
+            "lineageTag": "416187c7-343f-4925-875c-0807ced54e70"
+          },
+          {
+            "name": "Verified Transaction Rate",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "CRM reliability",
+            "expression": "DIVIDE ( CALCULATE ( [Total Transactions], v_transactions[verified] = TRUE () ), [Total Transactions] )",
+            "formatString": "0.0%;-0.0%;0.0%",
+            "lineageTag": "0726f50c-4c27-489a-a59c-825dfff1044a"
+          },
+          {
+            "name": "Median Processing (s)",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Processing time",
+            "expression": "DIVIDE ( CALCULATE ( MEDIAN ( v_transactions[duration_ms] ), v_transactions[is_verified_creation] = TRUE () ), 1000 )",
+            "formatString": "0.00",
+            "lineageTag": "e73c966f-cdab-4855-a4b8-441b46a02faf"
+          },
+          {
+            "name": "Average Processing (s)",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Processing time",
+            "expression": "DIVIDE ( CALCULATE ( AVERAGE ( v_transactions[duration_ms] ), v_transactions[is_verified_creation] = TRUE () ), 1000 )",
+            "formatString": "0.00",
+            "lineageTag": "0b1f7655-f026-4e00-9e83-e3103466c919"
+          },
+          {
+            "name": "P90 Processing (s)",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Processing time",
+            "expression": "DIVIDE ( CALCULATE ( PERCENTILEX.INC ( v_transactions, v_transactions[duration_ms], 0.9 ), v_transactions[is_verified_creation] = TRUE () ), 1000 )",
+            "formatString": "0.00",
+            "lineageTag": "66349719-18dc-417e-9395-7fd835e87384"
+          },
+          {
+            "name": "Maximum Processing (s)",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Processing time",
+            "expression": "DIVIDE ( CALCULATE ( MAX ( v_transactions[duration_ms] ), v_transactions[is_verified_creation] = TRUE () ), 1000 )",
+            "formatString": "0.00",
+            "lineageTag": "f7728277-de52-4ae9-a2df-6c547ff14cfe"
+          },
+          {
+            "name": "Funnel Value",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":false}"
+              }
+            ],
+            "displayFolder": "Conversation funnel",
+            "expression": "SWITCH ( SELECTEDVALUE ( 'Funnel Stages'[Step] ), \"Conversations\", [Conversations], \"Entered qualification\", [Entered Qualification], \"Completed qualification\", [Completed Qualifications], \"Opportunities created\", [Opportunities Created], \"Qualified leads\", [Leads Meeting Criteria] )",
+            "formatString": "#,0",
+            "lineageTag": "48b2c5b0-5cdc-414b-8311-bb36475bb558"
           }
         ],
         "partitions": [
@@ -834,478 +1399,11 @@
             "name": "_Measures",
             "mode": "import",
             "source": {
-              "type": "calculated",
-              "expression": "ROW ( \"Placeholder\", \"7didan\" )"
+              "expression": "ROW ( \"Placeholder\", \"7didan\" )",
+              "type": "calculated"
             }
           }
-        ],
-        "measures": [
-          {
-            "name": "Conversations",
-            "expression": "COUNTROWS ( v_conversations )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Entered Qualification",
-            "expression": "CALCULATE ( [Conversations], v_conversations[entered_qualification] = TRUE () )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Completed Qualifications",
-            "expression": "CALCULATE ( [Conversations], v_conversations[completed_qualification] = TRUE () )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Abandoned Conversations",
-            "expression": "CALCULATE ( [Conversations], v_conversations[abandoned] = TRUE () )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Conversations with Abstention",
-            "expression": "CALCULATE ( [Conversations], v_conversations[had_abstention] = TRUE () )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Information-only Conversations",
-            "expression": "CALCULATE ( [Conversations], v_conversations[entered_qualification] = FALSE () )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Qualification Entry Rate",
-            "expression": "DIVIDE ( [Entered Qualification], [Conversations] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Qualification Completion",
-            "expression": "DIVIDE ( [Completed Qualifications], [Entered Qualification] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Abandonment Rate",
-            "expression": "DIVIDE ( [Abandoned Conversations], [Entered Qualification] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Abstention Rate",
-            "expression": "DIVIDE ( [Conversations with Abstention], [Conversations] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          },
-          {
-            "name": "Opportunities Created",
-            "expression": "COUNTROWS ( v_opportunities )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Leads Meeting Criteria",
-            "expression": "CALCULATE ( [Opportunities Created], v_opportunities[qualification_status] = \"qualified\" )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Partial Leads",
-            "expression": "CALCULATE ( [Opportunities Created], v_opportunities[qualification_status] = \"partial\" )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Not Qualified Leads",
-            "expression": "CALCULATE ( [Opportunities Created], v_opportunities[qualification_status] = \"not_qualified\" )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Average Lead Score",
-            "expression": "AVERAGE ( v_opportunities[lead_score] )",
-            "formatString": "0.0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Median Lead Score",
-            "expression": "MEDIAN ( v_opportunities[lead_score] )",
-            "formatString": "0.0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "High Priority Leads",
-            "expression": "CALCULATE ( [Opportunities Created], v_opportunities[lead_score] >= 75 )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Field Completeness",
-            "expression": "DIVIDE ( SUM ( v_opportunities[fields_populated] ), SUM ( v_opportunities[fields_expected] ) )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Opportunity Conversion",
-            "expression": "DIVIDE ( [Opportunities Created], [Completed Qualifications] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Qualified Lead Rate",
-            "expression": "DIVIDE ( [Leads Meeting Criteria], [Opportunities Created] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Lead quality"
-          },
-          {
-            "name": "Total Transactions",
-            "expression": "COUNTROWS ( v_transactions )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Valid Unique Submissions",
-            "expression": "CALCULATE ( DISTINCTCOUNT ( v_transactions[submission_id] ), v_transactions[is_valid_submission] = TRUE () )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Verified Creations",
-            "expression": "CALCULATE ( DISTINCTCOUNT ( v_transactions[submission_id] ), v_transactions[is_verified_creation] = TRUE () )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "CRM Success Rate",
-            "expression": "DIVIDE ( [Verified Creations], [Valid Unique Submissions] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Duplicates Blocked",
-            "expression": "CALCULATE ( [Total Transactions], v_transactions[outcome] = \"duplicate\" )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Duplicate Attempt Rate",
-            "expression": "DIVIDE ( [Duplicates Blocked], [Total Transactions] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Duplicate Record Rate",
-            "expression": "DIVIDE ( [Opportunities Created] - DISTINCTCOUNT ( v_opportunities[submission_id] ), [Opportunities Created] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Rejected Submissions",
-            "expression": "CALCULATE ( [Total Transactions], v_transactions[outcome] IN { \"invalid\", \"consent_declined\" } )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Unauthorized Requests",
-            "expression": "CALCULATE ( [Total Transactions], v_transactions[outcome] = \"unauthorized\" )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "CRM Failures",
-            "expression": "CALCULATE ( [Total Transactions], v_transactions[outcome] IN { \"crm_auth_failed\", \"crm_unavailable\", \"crm_error\", \"verification_failed\", \"crm_not_configured\" } )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Verified Transaction Rate",
-            "expression": "DIVIDE ( CALCULATE ( [Total Transactions], v_transactions[verified] = TRUE () ), [Total Transactions] )",
-            "formatString": "0.0%;-0.0%;0.0%",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "CRM reliability"
-          },
-          {
-            "name": "Median Processing (s)",
-            "expression": "DIVIDE ( CALCULATE ( MEDIAN ( v_transactions[duration_ms] ), v_transactions[is_verified_creation] = TRUE () ), 1000 )",
-            "formatString": "0.00",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Processing time"
-          },
-          {
-            "name": "Average Processing (s)",
-            "expression": "DIVIDE ( CALCULATE ( AVERAGE ( v_transactions[duration_ms] ), v_transactions[is_verified_creation] = TRUE () ), 1000 )",
-            "formatString": "0.00",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Processing time"
-          },
-          {
-            "name": "P90 Processing (s)",
-            "expression": "DIVIDE ( CALCULATE ( PERCENTILEX.INC ( v_transactions, v_transactions[duration_ms], 0.9 ), v_transactions[is_verified_creation] = TRUE () ), 1000 )",
-            "formatString": "0.00",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Processing time"
-          },
-          {
-            "name": "Maximum Processing (s)",
-            "expression": "DIVIDE ( CALCULATE ( MAX ( v_transactions[duration_ms] ), v_transactions[is_verified_creation] = TRUE () ), 1000 )",
-            "formatString": "0.00",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Processing time"
-          },
-          {
-            "name": "Funnel Value",
-            "expression": "SWITCH ( SELECTEDVALUE ( 'Funnel Stages'[Step] ), \"Conversations\", [Conversations], \"Entered qualification\", [Entered Qualification], \"Completed qualification\", [Completed Qualifications], \"Opportunities created\", [Opportunities Created], \"Qualified leads\", [Leads Meeting Criteria] )",
-            "formatString": "#,0",
-            "annotations": [
-              {
-                "name": "PBI_FormatHint",
-                "value": "{\"isGeneralNumber\":false}"
-              }
-            ],
-            "displayFolder": "Conversation funnel"
-          }
         ]
-      }
-    ],
-    "relationships": [
-      {
-        "name": "transactions_date",
-        "fromTable": "v_transactions",
-        "fromColumn": "received_date",
-        "toTable": "Date",
-        "toColumn": "Date"
-      },
-      {
-        "name": "opportunities_date",
-        "fromTable": "v_opportunities",
-        "fromColumn": "Created Date",
-        "toTable": "Date",
-        "toColumn": "Date"
-      },
-      {
-        "name": "conversations_date",
-        "fromTable": "v_conversations",
-        "fromColumn": "Started Date",
-        "toTable": "Date",
-        "toColumn": "Date"
-      }
-    ],
-    "annotations": [
-      {
-        "name": "__PBI_TimeIntelligenceEnabled",
-        "value": "0"
-      },
-      {
-        "name": "PBI_QueryOrder",
-        "value": "[\"v_conversations\", \"v_transactions\", \"v_opportunities\"]"
       }
     ]
   }
