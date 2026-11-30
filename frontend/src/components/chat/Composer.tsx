@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { LIMITS } from "@/lib/validation";
+import { ArrowRightIcon } from "../Icons";
 import { cx, Spinner } from "../ui";
 
 export function Composer({
@@ -16,6 +17,7 @@ export function Composer({
   const [text, setText] = useState(initial);
   const ref = useRef<HTMLTextAreaElement>(null);
   const tooLong = text.length > LIMITS.message;
+  const nearLimit = text.length > LIMITS.message * 0.75;
   const canSend = !busy && text.trim().length > 0 && !tooLong;
 
   useEffect(() => {
@@ -40,48 +42,51 @@ export function Composer({
   return (
     <form
       onSubmit={submit}
-      className="flex items-end gap-3 rounded-2xl border border-line bg-canvas-card p-2.5 pl-5 shadow-sm transition-colors focus-within:border-tangerine focus-within:ring-2 focus-within:ring-tangerine/15"
+      className="rounded-2xl border border-line bg-canvas-card p-2 pl-4 transition-colors focus-within:border-tangerine"
     >
-      <label htmlFor="composer" className="sr-only">Your question</label>
-      <textarea
-        id="composer"
-        ref={ref}
-        rows={1}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        onKeyDown={onKey}
-        placeholder="Ask in Darija, French or English (e.g. Bghit n3ref offre fibre 20 personnes)…"
-        aria-invalid={tooLong || undefined}
-        aria-describedby={tooLong ? "composer-error" : undefined}
-        className="max-h-40 min-h-11 flex-1 resize-none bg-transparent py-2.5 text-[15px] text-ink placeholder:text-ash/60 focus:outline-none"
-      />
+      <div className="flex items-end gap-3">
+        <label htmlFor="composer" className="sr-only">
+          Your question
+        </label>
+        <textarea
+          id="composer"
+          ref={ref}
+          rows={1}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={onKey}
+          placeholder="Ask a question in French or English…"
+          aria-invalid={tooLong || undefined}
+          aria-describedby={tooLong ? "composer-error" : undefined}
+          className="max-h-40 min-h-11 flex-1 resize-none bg-transparent py-2.5 text-[15px] text-ink placeholder:text-ash/70 focus:outline-none"
+        />
 
-      {tooLong && (
-        <span id="composer-error" className="self-center font-mono text-xs text-danger">
-          {text.length}/{LIMITS.message}
-        </span>
-      )}
+        <button
+          type="submit"
+          disabled={!canSend}
+          aria-label="Send"
+          className={cx(
+            "grid size-11 shrink-0 place-items-center rounded-xl transition-colors",
+            canSend
+              ? "bg-tangerine text-white hover:bg-ink active:scale-95"
+              : "bg-canvas-subtle text-ash/50",
+          )}
+        >
+          {busy ? <Spinner className="size-5" /> : <ArrowRightIcon className="size-5" />}
+        </button>
+      </div>
 
-      <button
-        type="submit"
-        disabled={!canSend}
-        aria-label="Send"
-        className={cx(
-          "grid size-11 shrink-0 place-items-center rounded-xl font-mono transition-all",
-          canSend
-            ? "bg-tangerine text-white hover:bg-ink active:scale-95 shadow-sm"
-            : "bg-canvas-subtle text-ash/40"
+      <div className="mt-1 flex items-center justify-between px-0.5 text-[11px] text-ash">
+        <span>Enter to send · Shift+Enter for new line</span>
+        {(nearLimit || tooLong) && (
+          <span
+            id={tooLong ? "composer-error" : undefined}
+            className={cx("font-mono tabular-nums", tooLong ? "font-semibold text-danger" : "text-ash")}
+          >
+            {text.length}/{LIMITS.message}
+          </span>
         )}
-      >
-        {busy ? (
-          <Spinner className="size-5" />
-        ) : (
-          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
-        )}
-      </button>
+      </div>
     </form>
   );
 }

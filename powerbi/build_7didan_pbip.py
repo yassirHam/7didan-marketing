@@ -200,8 +200,9 @@ def import_table(name: str, columns: list[dict], sql: str, transforms: str) -> d
             "name": name, "mode": "import",
             "source": {"type": "m", "expression": [
                 "let",
-                f"    Source = Odbc.Query(DidanOdbcConnectionString, {json.dumps(sql)}),",
-                f"    #\"Changed Type\" = Table.TransformColumnTypes(Source, {transforms})",
+                "    Source = PostgreSQL.Database(DidanPgServer, DidanPgDatabase),",
+                f"    View = Source{{[Schema=\"reporting\", Item=\"{name}\"]}}[Data],",
+                f"    #\"Changed Type\" = Table.TransformColumnTypes(View, {transforms})",
                 "in",
                 "    #\"Changed Type\"",
             ]},
@@ -343,11 +344,18 @@ def build_model() -> None:
         "model": {
             "culture": "en-US", "defaultPowerBIDataSourceVersion": "powerBI_V3", "sourceQueryCulture": "en-US",
             "dataAccessOptions": {"legacyRedirects": True, "returnErrorValuesAsNull": True},
-            "expressions": [{
-                "name": "DidanOdbcConnectionString", "kind": "m",
-                "expression": '"Driver={PostgreSQL Unicode(x64)};Server=localhost;Port=5433;Database=7didan;sslmode=disable;" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]',
-                "annotations": [{"name": "PBI_ResultType", "value": "Text"}],
-            }],
+            "expressions": [
+                {
+                    "name": "DidanPgServer", "kind": "m",
+                    "expression": '"localhost:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]',
+                    "annotations": [{"name": "PBI_ResultType", "value": "Text"}],
+                },
+                {
+                    "name": "DidanPgDatabase", "kind": "m",
+                    "expression": '"7didan" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]',
+                    "annotations": [{"name": "PBI_ResultType", "value": "Text"}],
+                },
+            ],
             "tables": tables,
             "relationships": [
                 {"name": "transactions_date", "fromTable": "v_transactions", "fromColumn": "received_date", "toTable": "Date", "toColumn": "Date"},

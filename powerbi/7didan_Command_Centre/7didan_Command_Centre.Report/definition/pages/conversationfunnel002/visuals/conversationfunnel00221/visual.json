@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "conversationfunnel00221",
   "position": {
     "x": 691,
     "y": 223,
     "z": 21,
-    "height": 260,
     "width": 565,
+    "height": 260,
     "tabOrder": 21
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "Date.Date",
-              "nativeQueryRef": "Date",
-              "active": true
+              "nativeQueryRef": "Date"
             }
           ]
         },

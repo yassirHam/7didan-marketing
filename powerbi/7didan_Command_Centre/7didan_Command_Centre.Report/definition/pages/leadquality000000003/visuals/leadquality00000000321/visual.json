@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "leadquality00000000321",
   "position": {
     "x": 651,
     "y": 223,
     "z": 21,
-    "height": 260,
     "width": 290,
+    "height": 260,
     "tabOrder": 21
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "v_opportunities.Score Band",
-              "nativeQueryRef": "Score band",
-              "active": true
+              "nativeQueryRef": "Score band"
             }
           ]
         },

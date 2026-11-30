@@ -42,16 +42,21 @@ def ensure_database(env: dict[str, str]) -> None:
             "--without-demo=all", "--stop-after-init")
 
 
+def odoo_url(env: dict[str, str]) -> str:
+    return f"http://localhost:{env.get('ODOO_HOST_PORT', '8069')}"
+
+
 def admin_session(env: dict[str, str]) -> Odoo:
     """Log in as admin; on first run replace Odoo's default admin password with the configured one."""
+    url = odoo_url(env)
     login, password = env["ODOO_ADMIN_LOGIN"], env["ODOO_ADMIN_PASSWORD"]
     try:
-        return Odoo(ODOO_URL, env["ODOO_DB"], login, password)
+        return Odoo(url, env["ODOO_DB"], login, password)
     except OdooError:
-        odoo = Odoo(ODOO_URL, env["ODOO_DB"], login, DEFAULT_ADMIN_PASSWORD)
+        odoo = Odoo(url, env["ODOO_DB"], login, DEFAULT_ADMIN_PASSWORD)
         odoo.call("res.users", "write", [odoo.uid], {"password": password})
         print("  default admin password replaced")
-        return Odoo(ODOO_URL, env["ODOO_DB"], login, password)
+        return Odoo(url, env["ODOO_DB"], login, password)
 
 
 def apply_sql(env: dict[str, str]) -> None:
@@ -78,16 +83,17 @@ def wait_for_n8n(timeout: float = 120) -> None:
 
 def main() -> None:
     env = load_env()
+    url = odoo_url(env)
     compose("up", "-d", "db")
     wait_healthy_db(env)
     ensure_database(env)
     compose("up", "-d", "odoo")
-    wait_for_odoo(ODOO_URL)
+    wait_for_odoo(url)
     configure(admin_session(env), env["ODOO_INTEGRATION_LOGIN"], env["ODOO_INTEGRATION_PASSWORD"])
     apply_sql(env)
     compose("up", "-d", "--force-recreate", "n8n")
     wait_for_n8n()
-    print("Ready: Odoo http://localhost:8069  n8n http://localhost:5678  webhook", env["N8N_WEBHOOK_URL"])
+    print(f"Ready: Odoo {url}  n8n http://localhost:5678  webhook", env["N8N_WEBHOOK_URL"])
 
 
 if __name__ == "__main__":

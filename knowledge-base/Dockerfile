@@ -13,10 +13,8 @@ RUN python -m venv $VIRTUAL_ENV
 
 RUN pip install --no-cache-dir --upgrade pip
 
-# Install CPU-only PyTorch
-RUN pip install --no-cache-dir \
-    --index-url https://download.pytorch.org/whl/cpu \
-    torch
+# Install CUDA-enabled PyTorch for GPU inference
+RUN pip install --no-cache-dir torch
 
 COPY requirements-docker.txt .
 

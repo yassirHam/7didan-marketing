@@ -30,7 +30,7 @@ services:
     volumes:
       - odoo-data:/var/lib/odoo
     ports:
-      - "127.0.0.1:8069:8069"
+      - "127.0.0.1:${ODOO_HOST_PORT:-8069}:8069"
 
   n8n:
     image: n8nio/n8n:1.88.0
@@ -72,6 +72,8 @@ services:
       BACKEND_URL: ${BACKEND_URL:-}
       N8N_WEBHOOK_URL: http://n8n:5678/webhook/7didan/lead
       WEBHOOK_TOKEN: ${WEBHOOK_TOKEN}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:3000:3000"
 

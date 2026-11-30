@@ -21,7 +21,10 @@ from backend.crm import Contact, CrmClient, Enquiry, Qualification
 from scripts.env import ROOT, load_env, psql
 from scripts.odoo_rpc import Odoo
 
-ODOO_URL = "http://localhost:8069"
+try:
+    ODOO_URL = f"http://localhost:{load_env().get('ODOO_HOST_PORT', '8069')}"
+except SystemExit:
+    ODOO_URL = "http://localhost:8069"
 RESULTS: list[dict] = []
 
 

@@ -1,4 +1,5 @@
 
+import torch
 from sentence_transformers import CrossEncoder
 from langchain_core.documents import Document
 from langchain_core.documents.compressor import BaseDocumentCompressor
@@ -38,6 +39,7 @@ class QwenReranker(BaseDocumentCompressor):
             CrossEncoder(
                 self.model_name,
                 device=self.device,
+                model_kwargs={"dtype": torch.bfloat16} if self.device.startswith("cuda") and torch.cuda.is_available() else None,
                 prompts={"query": self.instruction},
                 default_prompt_name="query"
             )

@@ -4,6 +4,7 @@ import type { ContactDetails, QualificationAnswers } from "@/lib/contract";
 import { SERVICE_CATEGORIES } from "@/lib/contract";
 import type { Outcome } from "@/lib/outcome";
 import { LIMITS, type FieldErrors } from "@/lib/validation";
+import { ArrowLeftIcon } from "../Icons";
 import { Alert, Button, Field, TextInput } from "../ui";
 import { StepCard } from "./Qualification";
 
@@ -36,23 +37,27 @@ function Summary({ answers, onEdit }: { answers: QualificationAnswers; onEdit: (
   ];
 
   return (
-    <div className="rounded-xl border border-line bg-canvas-subtle p-4">
-      <div className="flex items-center justify-between border-b border-line pb-2">
-        <p className="t-label text-tangerine">CONFIRMED QUALIFICATION PAYLOAD</p>
+    <div className="rounded-xl border border-line bg-canvas p-4 sm:p-5">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <p className="font-display text-xs font-bold text-ink">Qualification dossier</p>
         <button
           type="button"
           onClick={onEdit}
-          className="font-mono text-xs uppercase tracking-wider text-ink-soft hover:text-ink hover:underline"
+          className="text-xs font-semibold text-tangerine-dark hover:underline"
         >
-          Edit
+          Edit answers
         </button>
       </div>
-      <dl className="mt-3 grid gap-x-4 gap-y-2 text-xs sm:grid-cols-[10rem_1fr]">
+      <dl className="mt-3.5 grid gap-x-5 gap-y-2.5 text-xs sm:grid-cols-[9.5rem_1fr]">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">
-            <dt className="font-mono text-ash">{k}</dt>
+            <dt className="text-ash">{k}</dt>
             <dd className="break-words font-medium text-ink">
-              {v ?? <span className="font-mono text-ash italic">Unknown</span>}
+              {v ?? (
+                <span className="inline-block rounded bg-canvas-subtle px-2 py-0.5 font-mono text-[11px] text-ash">
+                  Unknown
+                </span>
+              )}
             </dd>
           </div>
         ))}
@@ -67,9 +72,9 @@ export function ContactStep(p: Props) {
 
   return (
     <StepCard
-      step="Final Step // Advisor Verification"
-      title="Who should receive the qualified dossier in Odoo CRM?"
-      intro="Academic prototype: please input synthetic details (e.g. Salma Bennani, Atlas Logistiq)."
+      step="contact"
+      title="Who should receive this qualified enquiry in Odoo CRM?"
+      intro="Enter your contact details and confirm consent to create a verified opportunity."
       onBack={sending ? undefined : p.back}
       onCancel={p.cancel}
       onSubmit={p.submit}
@@ -79,7 +84,7 @@ export function ContactStep(p: Props) {
             Decline &amp; Discard
           </Button>
           <Button type="submit" variant="primary" loading={sending}>
-            {sending ? "Verifying with Odoo…" : outcome?.kind === "retry" ? "Retry Sync" : "Sync Enquiry to CRM"}
+            {sending ? "Syncing with Odoo…" : outcome?.kind === "retry" ? "Retry Sync" : "Send Enquiry to CRM"}
           </Button>
         </>
       }
@@ -88,7 +93,7 @@ export function ContactStep(p: Props) {
         <Alert tone={outcome.kind === "retry" ? "warning" : "error"} title={outcome.title}>
           <p>{outcome.message}</p>
           {outcome.kind === "fix" && (outcome.other.length > 0 || answerErrors.length > 0) && (
-            <ul className="mt-2 list-disc pl-5 font-mono text-xs text-danger">
+            <ul className="mt-2 list-disc pl-5 text-xs text-danger">
               {[...answerErrors, ...outcome.other].map((m, i) => (
                 <li key={i}>{m}</li>
               ))}
@@ -98,9 +103,10 @@ export function ContactStep(p: Props) {
             <button
               type="button"
               onClick={p.editAnswers}
-              className="mt-2 font-mono text-xs text-tangerine hover:underline"
+              className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-tangerine-dark hover:underline"
             >
-              ← Edit answers
+              <ArrowLeftIcon className="size-3.5" />
+              <span>Edit answers</span>
             </button>
           )}
         </Alert>
@@ -108,7 +114,9 @@ export function ContactStep(p: Props) {
 
       <Summary answers={p.answers} onEdit={p.editAnswers} />
 
-      <fieldset disabled={sending} className="grid gap-5 sm:grid-cols-2 pt-2">
+      <p className="text-xs font-semibold text-ink">Representative contact</p>
+
+      <fieldset disabled={sending} className="grid gap-4 sm:grid-cols-2">
         <legend className="sr-only">Contact Details</legend>
         <Field id="name" label="Representative Name" error={errors.name}>
           <TextInput
@@ -117,7 +125,7 @@ export function ContactStep(p: Props) {
             maxLength={LIMITS.name + 10}
             error={errors.name}
             autoComplete="name"
-            placeholder="e.g. Salma Bennani"
+            placeholder="Full name"
             onChange={(e) => p.setContact({ name: e.target.value })}
           />
         </Field>
@@ -128,7 +136,7 @@ export function ContactStep(p: Props) {
             maxLength={LIMITS.company + 10}
             error={errors.company}
             autoComplete="organization"
-            placeholder="e.g. Atlas Logistiq SARL"
+            placeholder="Company name"
             onChange={(e) => p.setContact({ company: e.target.value })}
           />
         </Field>
@@ -140,11 +148,11 @@ export function ContactStep(p: Props) {
             value={contact.email}
             error={errors.email}
             autoComplete="email"
-            placeholder="e.g. s.bennani@atlaslogistiq.ma"
+            placeholder="name@company.ma"
             onChange={(e) => p.setContact({ email: e.target.value })}
           />
         </Field>
-        <Field id="phone" label="Phone (Optional)" optional error={errors.phone}>
+        <Field id="phone" label="Phone" optional error={errors.phone}>
           <TextInput
             id="phone"
             type="tel"
@@ -152,16 +160,16 @@ export function ContactStep(p: Props) {
             value={contact.phone ?? ""}
             error={errors.phone}
             autoComplete="tel"
-            placeholder="+212 6 00 00 00 00"
+            placeholder="+212 6 XX XX XX XX"
             onChange={(e) => p.setContact({ phone: e.target.value })}
           />
         </Field>
       </fieldset>
 
-      <div className="pt-2">
+      <div>
         <label
           htmlFor="consent"
-          className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-canvas-subtle p-4 text-xs text-ink-soft transition-colors has-[:checked]:border-tangerine has-[:checked]:bg-tangerine/5"
+          className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-canvas p-4 text-xs text-ink-soft transition-colors has-[:checked]:border-tangerine has-[:checked]:bg-tangerine/8"
         >
           <input
             id="consent"
@@ -170,16 +178,14 @@ export function ContactStep(p: Props) {
             disabled={sending}
             onChange={(e) => p.setConsent(e.target.checked)}
             aria-invalid={!!errors.consent || undefined}
-            className="mt-0.5 size-4 accent-tangerine shrink-0"
+            className="mt-0.5 size-4 shrink-0 accent-tangerine"
           />
           <span className="leading-relaxed">
             I consent to transmitting this qualified record to the Orange Maroc Business sales CRM via n8n.
-            Without this verification, no record is created or transmitted.
+            Without consent, no record is created or transmitted.
           </span>
         </label>
-        {errors.consent && (
-          <p className="mt-1.5 text-xs font-medium text-danger">{errors.consent}</p>
-        )}
+        {errors.consent && <p className="mt-1.5 text-xs font-medium text-danger">{errors.consent}</p>}
       </div>
     </StepCard>
   );

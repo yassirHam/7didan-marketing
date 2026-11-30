@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.2.0/schema.json",
   "themeCollection": {
     "customTheme": {
       "name": "7didan-powerbi-theme",
       "reportVersionAtImport": {
-        "visual": "2.14.0",
-        "report": "3.4.0",
-        "page": "2.3.1"
+        "visual": "2.7.0",
+        "page": "2.1.0",
+        "report": "3.2.0"
       },
       "type": "RegisteredResources"
     }
@@ -18,7 +18,7 @@
       "items": [
         {
           "name": "7didan-powerbi-theme",
-          "path": "7didan-powerbi-theme",
+          "path": "7didan-powerbi-theme.json",
           "type": "CustomTheme"
         }
       ]
@@ -27,7 +27,7 @@
   "settings": {
     "useStylableVisualContainerHeader": true,
     "defaultDrillFilterOtherVisuals": true,
-    "allowChangeFilterTypes": true,
-    "useEnhancedTooltips": true
+    "useEnhancedTooltips": true,
+    "allowChangeFilterTypes": true
   }
 }

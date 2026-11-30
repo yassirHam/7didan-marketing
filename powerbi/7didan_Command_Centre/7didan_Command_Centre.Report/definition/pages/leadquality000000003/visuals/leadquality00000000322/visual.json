@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "leadquality00000000322",
   "position": {
     "x": 956,
     "y": 223,
     "z": 22,
-    "height": 260,
     "width": 300,
+    "height": 260,
     "tabOrder": 22
   },
   "visual": {
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "v_opportunities.source",
-              "nativeQueryRef": "Source",
-              "active": true
+              "nativeQueryRef": "Source"
             }
           ]
         },

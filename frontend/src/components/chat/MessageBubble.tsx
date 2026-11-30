@@ -1,5 +1,9 @@
+"use client";
+
+import { useState } from "react";
 import type { Source } from "@/lib/contract";
 import type { Message } from "@/hooks/useConversation";
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CopyIcon, DocumentIcon } from "../Icons";
 import { cx, Mark } from "../ui";
 
 /** Plain text only. Lines starting with "- " or "• " become structured bullet points. */
@@ -15,19 +19,23 @@ function AnswerText({ text }: { text: string }) {
     else blocks.push({ list: !!item, lines: [content] });
   }
   return (
-    <div className="space-y-2 text-[15px] leading-relaxed">
+    <div className="space-y-2.5 text-[15px] leading-relaxed">
       {blocks.map((b, i) =>
         b.list ? (
-          <ul key={i} className="list-disc space-y-1 pl-5 marker:text-tangerine">
+          <ul key={i} className="list-disc space-y-1.5 pl-5 marker:text-tangerine">
             {b.lines.map((l, j) => (
-              <li key={j} className="text-ink-soft">{l}</li>
+              <li key={j} className="text-ink-soft">
+                {l}
+              </li>
             ))}
           </ul>
         ) : (
           b.lines.map((l, j) => (
-            <p key={`${i}-${j}`} className="text-ink">{l}</p>
+            <p key={`${i}-${j}`} className="text-ink">
+              {l}
+            </p>
           ))
-        )
+        ),
       )}
     </div>
   );
@@ -35,8 +43,10 @@ function AnswerText({ text }: { text: string }) {
 
 function SourceList({ sources }: { sources: Source[] }) {
   return (
-    <div className="mt-4 border-t border-line pt-3">
-      <p className="t-label text-ash">VERIFIED CITATIONS</p>
+    <div className="mt-4 border-t border-line pt-3.5">
+      <p className="text-xs font-semibold text-ash">
+        Cited sources (<span className="font-mono tabular-nums">{sources.length}</span>)
+      </p>
       <ul className="mt-2 flex flex-wrap gap-2">
         {sources.map((s, i) => {
           const label = [s.title, s.section].filter(Boolean).join(" · ");
@@ -49,13 +59,13 @@ function SourceList({ sources }: { sources: Source[] }) {
             : null;
           const content = (
             <>
-              <span className="font-mono text-tangerine">▤</span>
+              <DocumentIcon className="size-3.5 shrink-0 text-tangerine-dark" />
               <span className="text-ink">{label}</span>
               {date && <span className="text-ash">({date})</span>}
             </>
           );
           const pillCls =
-            "inline-flex items-center gap-2 rounded border border-line bg-canvas-subtle px-3 py-1 font-mono text-[11px] text-ink transition-colors hover:border-tangerine";
+            "inline-flex items-center gap-1.5 rounded-lg border border-line bg-canvas-subtle px-2.5 py-1.5 text-xs text-ink transition-colors hover:border-tangerine";
 
           return (
             <li key={i}>
@@ -67,7 +77,7 @@ function SourceList({ sources }: { sources: Source[] }) {
                   className={pillCls}
                 >
                   {content}
-                  <span className="text-ash">↗</span>
+                  <ArrowUpRightIcon className="size-3 shrink-0 text-ash" />
                 </a>
               ) : (
                 <span className={pillCls}>{content}</span>
@@ -87,10 +97,12 @@ export function MessageBubble({
   message: Message;
   onQualify?: () => void;
 }) {
+  const [copied, setCopied] = useState(false);
+
   if (message.role === "user") {
     return (
       <div className="flex justify-end animate-rise">
-        <div className="max-w-[85%] rounded-2xl border border-line bg-canvas-card px-5 py-3 text-[15px] text-ink shadow-sm sm:max-w-[75%]">
+        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-ink px-5 py-3.5 text-[15px] leading-relaxed text-white sm:max-w-[75%]">
           <p className="whitespace-pre-wrap break-words">{message.text}</p>
         </div>
       </div>
@@ -98,6 +110,17 @@ export function MessageBubble({
   }
 
   const abstained = message.status === "abstained";
+  const sourceCount = message.sources?.length ?? 0;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(message.text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
 
   return (
     <div className="flex items-start gap-3.5 animate-rise">
@@ -105,23 +128,46 @@ export function MessageBubble({
         <Mark className="size-7" />
       </div>
 
-      <div className="max-w-[90%] sm:max-w-[82%] space-y-3">
+      <div className="min-w-0 max-w-[90%] flex-1 space-y-3 sm:max-w-[84%]">
         <div
           className={cx(
-            "relative rounded-2xl border p-5 shadow-sm",
-            abstained
-              ? "border-sun bg-[#fffbee]"
-              : "border-line bg-canvas-card"
+            "rounded-2xl rounded-tl-md border p-5",
+            abstained ? "border-sun/60 bg-[#fffbee]" : "border-line bg-canvas-card",
           )}
         >
-          {abstained && (
-            <div className="mb-3 inline-flex items-center gap-1.5 rounded border border-sun bg-sun/15 px-2.5 py-0.5">
-              <span className="size-1.5 rounded-full bg-tangerine" />
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-ink">
-                Catalogue Abstention · Out of Scope
+          {/* Card utility bar: grounding status + copy */}
+          <div className="mb-3 flex items-center justify-between gap-3">
+            {abstained ? (
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-sun/60 bg-sun/15 px-2.5 py-0.5 text-xs font-semibold text-ink">
+                <span className="size-1.5 rounded-full bg-tangerine" aria-hidden="true" />
+                Not in the documents
               </span>
-            </div>
-          )}
+            ) : (
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ash">
+                <span className="size-1.5 rounded-full bg-success" aria-hidden="true" />
+                {sourceCount > 0 ? `Grounded · ${sourceCount} source${sourceCount > 1 ? "s" : ""}` : "7didan"}
+              </span>
+            )}
+
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ash transition-colors hover:bg-canvas-subtle hover:text-ink"
+              aria-label="Copy response"
+            >
+              {copied ? (
+                <>
+                  <CheckIcon className="size-3.5 text-success" />
+                  <span className="text-success">Copied</span>
+                </>
+              ) : (
+                <>
+                  <CopyIcon className="size-3.5" />
+                  <span>Copy</span>
+                </>
+              )}
+            </button>
+          </div>
 
           <AnswerText text={message.text} />
 
@@ -130,15 +176,28 @@ export function MessageBubble({
           )}
         </div>
 
+        {/* Commercial-intent Advisor Handoff Bar */}
         {onQualify && (
-          <button
-            type="button"
-            onClick={onQualify}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-tangerine bg-tangerine/10 px-5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-tangerine transition-all hover:bg-tangerine hover:text-white active:scale-[0.97]"
-          >
-            <span>Proceed to 3-Question Advisor Qualification</span>
-            <span aria-hidden="true">→</span>
-          </button>
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-tangerine/40 bg-tangerine/8 px-4 py-3.5">
+            <div className="min-w-0 space-y-0.5">
+              <p className="text-sm font-semibold text-ink">
+                Ready for a tailored quote or advisor follow-up?
+              </p>
+              <p className="text-xs text-ink-soft">
+                {message.suggested
+                  ? `Pre-filled for ${message.suggested} · 3 quick questions straight to Odoo CRM.`
+                  : "Complete a structured 3-question brief sent directly to an Orange Maroc Business advisor."}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onQualify}
+              className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-lg bg-tangerine px-4 text-xs font-semibold text-white transition-colors hover:bg-ink active:scale-[0.98]"
+            >
+              <span>Talk to an advisor about this</span>
+              <ArrowRightIcon className="size-3.5" />
+            </button>
+          </div>
         )}
       </div>
     </div>
@@ -147,11 +206,11 @@ export function MessageBubble({
 
 export function Typing() {
   return (
-    <div className="flex items-center gap-3" role="status" aria-label="7didan is reasoning">
+    <div className="flex items-center gap-3.5" role="status" aria-label="7didan is searching">
       <Mark className="size-7 shrink-0" />
-      <div className="flex items-center gap-1.5 rounded-xl border border-line bg-canvas-card px-4 py-3 shadow-sm">
-        <span className="font-mono text-xs text-ash">Grounding answer</span>
-        <span className="flex gap-1 pl-1">
+      <div className="flex items-center gap-2.5 rounded-xl border border-line bg-canvas-card px-4 py-3">
+        <span className="text-xs font-medium text-ink-soft">Retrieving catalogue sources</span>
+        <span className="flex gap-1">
           {[0, 1, 2].map((i) => (
             <span
               key={i}
